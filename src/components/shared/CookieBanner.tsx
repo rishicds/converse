@@ -1,4 +1,5 @@
 "use client"
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const COOKIE_STORAGE_KEY = "converse_cookie_prefs";
@@ -68,13 +69,6 @@ export default function CookieBanner() {
     savePrefs(none);
   }
 
-  function downloadPrivacyPolicy() {
-    const link = document.createElement('a');
-    link.href = '/pptos.docx';
-    link.download = 'Privacy-Policy.docx';
-    link.click();
-  }
-
   if (!visible) return null;
 
   return (
@@ -95,12 +89,12 @@ export default function CookieBanner() {
                   <p className="text-sm text-slate-600 leading-relaxed">
                     We use cookies to improve your experience. 
                     See our{' '}
-                    <button 
-                      onClick={downloadPrivacyPolicy}
+                    <Link
+                      href="/privacy-policy"
                       className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium underline underline-offset-2 transition-colors"
                     >
                       Privacy Policy
-                    </button>.
+                    </Link>.
                   </p>
                 </div>
               </div>

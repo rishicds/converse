@@ -52,7 +52,7 @@ const Footer = () => {
           <ul className="space-y-1 text-sm">
             <li className="flex items-center gap-2">
               <FaChevronRight size={14} />
-              <a href="/pptos.docx" target="_blank" rel="noopener noreferrer" className="hover:underline">Privacy Policy</a>
+              <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link>
             </li>
             <li className="flex items-center gap-2">
               <FaChevronRight size={14} />
