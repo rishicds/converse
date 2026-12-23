@@ -3,7 +3,16 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-const members = [
+type Member = {
+  name: string;
+  title: string;
+  linkedin: string;
+  blurb?: string;
+  bullets?: string[];
+  image?: string;
+};
+
+const members: Member[] = [
   {
     name: 'Krishnashish Ray (Kray)',
     title: 'Founder at Converse Global Consulting',
@@ -41,16 +50,19 @@ const members = [
     linkedin: 'https://www.linkedin.com/in/anoop-sardeshpande-6278106/'
   },
   {
-    name: 'Dina Dali',
-    title: 'Business Development Manager',
-    blurb: '(ex Philip Morris International, Nestle ME, Feedback Market Research).',
-    bullets: [
-      '15+ years in Research and Business development.',
-      'Core areas: Regional insights (Qualitative).',
-      'Proactive and detail-oriented'
-    ],
-    image: '/company/team/dina.png?v=2',
-    linkedin: 'https://www.linkedin.com/in/dina-dali-4a842241/'
+    name: 'Rajesh Kurup',
+    title: 'Senior Research Consultant',
+    linkedin: 'https://www.linkedin.com/in/rajesh-kurup-6571571/'
+  },
+  {
+    name: 'Sneha Adsul',
+    title: 'Marketing Analytics Consultant',
+    linkedin: 'https://www.linkedin.com/in/sneha-ramesh-adsul-analytics11/'
+  },
+  {
+    name: 'Priyanka Bafna',
+    title: 'Qualitative Research Consultant',
+    linkedin: 'https://www.linkedin.com/in/priyanka-bafna-12a9301a/'
   },
   {
     name: 'Vivaswan Bhattarchaya',
@@ -101,14 +113,14 @@ const TeamPage: React.FC = () => {
             <div key={m.name} className="flex flex-col md:flex-row items-stretch bg-transparent">
               <div className="md:w-1/3 bg-gray-100 rounded-l-lg flex items-center justify-center min-h-[220px]">
                 <div className="bg-gray-200 rounded-l-lg flex items-center justify-center w-[256px] h-[256px] overflow-hidden">
-                  <Image
+                  {m.image ? <Image
                     src={m.image}
                     alt={m.name}
                     width={256}
                     height={256}
                     className="object-cover w-full h-full rounded-l-lg"
                     priority={i < 3}
-                  />
+                  /> : <span className="text-5xl font-semibold text-gray-500" aria-hidden>{m.name.split(' ').map(n => n[0]).join('')}</span>}
                 </div>
               </div>
 
@@ -117,11 +129,11 @@ const TeamPage: React.FC = () => {
                 <p className="text-base text-gray-800 mb-4">{m.title}</p>
                 {m.blurb && <p className="text-sm text-gray-600 mb-4">{m.blurb}</p>}
 
-                <ul className="list-disc ml-5 space-y-2 text-gray-800">
+                {m.bullets && <ul className="list-disc ml-5 space-y-2 text-gray-800">
                   {m.bullets.map(b => (
                     <li key={b}>{b}</li>
                   ))}
-                </ul>
+                </ul>}
 
                 <div className="mt-6">
                   <a href={m.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800">

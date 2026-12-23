@@ -1,236 +1,179 @@
 "use client";
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from "next/link";
 import Image from "next/image";
+import { FaChevronDown, FaChevronRight } from 'react-icons/fa';
+
+const businessLinks = [
+  { href: '/services/business-development', label: 'Business Development' },
+  { href: '/services/brand-strategy', label: 'Brand Strategy' },
+  { href: '/services/driving-growth', label: 'Driving Growth' },
+  { href: '/services/financial-planning', label: 'Financial Planning' },
+  { href: '/services/route-to-market', label: 'Route-to-market' },
+  { href: '/services/supply-chain-logistics', label: 'Supply Chain & Logistics' },
+];
+
+const perceptionLogo = { src: '/products/perception.png', alt: 'PERCEPTION', width: 800, height: 103, className: 'h-5 w-auto' };
+const questLogo = { src: '/products/quest.png', alt: 'Quest', width: 600, height: 308, className: 'h-10 w-auto' };
+const syntellioLogo = { src: '/products/syntellio.png', alt: 'SYNTELLIO', width: 800, height: 123, className: 'h-6 w-auto' };
+
+const researchGroups = [
+  {
+    label: 'Customer / Consumer',
+    products: [
+      { href: '/perception', logos: [perceptionLogo] },
+      { href: '/perception-quest', logos: [perceptionLogo, questLogo] },
+    ],
+  },
+  { label: 'Shopper / Retail', products: [{ href: '/syntellio', logos: [syntellioLogo] }] },
+];
+
+const ProductLogos = ({ logos }: { logos: (typeof perceptionLogo)[] }) => (
+  <span className="flex h-10 items-center gap-2">
+    {logos.map(({ alt, ...logo }, i) => (
+      <React.Fragment key={alt}>
+        {i > 0 && <span className="text-gray-700">+</span>}
+        <Image alt={alt} {...logo} />
+      </React.Fragment>
+    ))}
+  </span>
+);
+
+type Menu = 'business' | 'research';
+const topLink = 'text-gray-700 hover:text-primary transition-colors font-open-sans text-lg';
 
 const Navbar = () => {
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
-  const [isPerceptionOpen, setIsPerceptionOpen] = useState<string | null>(null);
+  const [openMenu, setOpenMenu] = useState<Menu | null>(null);
+  const [activeGroup, setActiveGroup] = useState(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  
-  const servicesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const perceptionTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const closeMobile = () => setIsMobileMenuOpen(false);
 
-  const handleServicesMouseEnter = () => {
-    if (servicesTimeoutRef.current) {
-      clearTimeout(servicesTimeoutRef.current);
-    }
-    setIsServicesOpen(true);
-  };
+  // Opens on hover (mouse) or tap/click/Enter; closes on leave, blur, Escape or navigation.
+  const menuProps = (menu: Menu) => ({
+    className: 'relative',
+    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') setOpenMenu(menu); },
+    onPointerLeave: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') setOpenMenu(null); },
+    onBlur: (e: React.FocusEvent) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpenMenu(null); },
+    onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Escape') setOpenMenu(null); },
+  });
+  const trigger = (menu: Menu, label: string) => (
+    <button
+      type="button"
+      aria-expanded={openMenu === menu}
+      onClick={() => setOpenMenu(menu)}
+      className={`${topLink} flex items-center gap-2 whitespace-nowrap py-2`}
+    >
+      {label}
+      <FaChevronDown size={12} aria-hidden />
+    </button>
+  );
 
-  const handleServicesMouseLeave = () => {
-    servicesTimeoutRef.current = setTimeout(() => {
-      setIsServicesOpen(false);
-    }, 150);
-  };
-
-  // Remove unused handlePerceptionMouseEnter/Leave
-
-  useEffect(() => {
-    return () => {
-      if (servicesTimeoutRef.current) {
-        clearTimeout(servicesTimeoutRef.current);
-      }
-      if (perceptionTimeoutRef.current) {
-        clearTimeout(perceptionTimeoutRef.current);
-      }
-    };
-  }, []);
   return (
     <nav className="bg-white border-b border-gray-100 py-4">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          <Link href="/" className="flex items-center" passHref>
-          <Image src="/logo.png?v=2" alt="Converse Global Consulting Logo" width={200} height={67} priority />
+          <Link href="/" className="flex items-center">
+            <Image src="/logo.png?v=2" alt="Converse Global Consulting Logo" width={200} height={67} priority />
           </Link>
-          {/* Logo */}
-          
 
-          {/* Navigation Items */}
-          <div className="hidden md:flex items-center space-x-8 relative">
-              {/* Services Dropdown */}
-              <div 
-                className="relative group"
-                onMouseEnter={handleServicesMouseEnter}
-                onMouseLeave={handleServicesMouseLeave}
-              >
-                <Link 
-                  href="#" 
-                  className="text-gray-700 hover:text-primary transition-colors font-open-sans text-lg flex items-center py-2"
-                >
-                  Services
-                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </Link>
-                
-                {/* Services Dropdown Menu */}
-                {isServicesOpen && (
-                  <div className={`absolute top-full left-1/2 -translate-x-1/4 pt-2 w-[520px] z-50 ${isPerceptionOpen ? 'bg-white' : 'bg-transparent'}`}
-                    onMouseLeave={() => setIsPerceptionOpen(null)}
-                  >
-                    <div className="  rounded-lg overflow-hidden flex">
-                      {/* Left Column: Main menu */}
-                      <div className="min-w-[220px] w-[240px] bg-[#002B5C] text-white flex flex-col divide-y divide-blue-800">
-                        <div
-                          className={`p-6 cursor-pointer transition-colors flex items-center ${
-                            isPerceptionOpen === 'research' ? 'bg-blue-800' : 'hover:bg-blue-700'
-                          }`}
-                          onMouseEnter={() => { setIsPerceptionOpen('research'); }}
-                        >
-                          <span className="font-bold text-base leading-tight">Research & Analytics</span>
-                          <svg className="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </div>
-                        <div
-                          className={`p-6 cursor-pointer transition-colors flex items-center ${
-                            isPerceptionOpen === 'business' ? 'bg-blue-800' : 'hover:bg-blue-700'
-                          }`}
-                          onMouseEnter={() => { setIsPerceptionOpen('business'); }}
-                        >
-                          <span className="font-bold text-base leading-tight break-words whitespace-normal">Business/Marketing</span>
-                          <svg className="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                          </svg>
-                        </div>
-                      </div>
-                      {/* Right Columns: Show on hover of either left item */}
-                      {isPerceptionOpen === 'research' && (
-                        <div className="w-3/4 bg-gray-50 p-6 border-l border-gray-200 flex flex-col justify-center">
-                          <div className="mb-3">
-                            <Image src="/perception.png?v=2" alt="PERCEPTION logo" width={180} height={40} className="object-contain" />
-                          </div>
-                          <ul className="space-y-2 text-sm text-gray-700">
-                            <li className="flex items-start">
-                              <span className="mr-2">•</span>
-                              <Link href="/perception#structured-heading" className="hover:text-primary transition-colors">Structured Data Analysis</Link>
-                            </li>
-                            <li className="flex items-start">
-                              <span className="mr-2">•</span>
-                              <Link href="/perception#unstructured-heading" className="hover:text-primary transition-colors">Unstructured Data Analysis</Link>
-                            </li>
-                          </ul>
-                        </div>
-                      )}
-                      {isPerceptionOpen === 'business' && (
-                        <div className="w-3/4 p-6 flex flex-col justify-center">
-                          <div className="grid grid-cols-2 gap-x-8">
-                            <ul className="space-y-2 text-sm text-gray-700">
-                              <li className="flex items-start">
-                                <span className="mr-2">•</span>
-                                <Link href="/services/business-development" className="hover:text-primary transition-colors">Business Development</Link>
-                              </li>
-                              <li className="flex items-start">
-                                <span className="mr-2">•</span>
-                                <Link href="/services/brand-strategy" className="hover:text-primary transition-colors">Brand Strategy</Link>
-                              </li>
-                              <li className="flex items-start">
-                                <span className="mr-2">•</span>
-                                <Link href="/services/financial-planning" className="hover:text-primary transition-colors">Financial Planning</Link>
-                              </li>
-                            </ul>
-                            <ul className="space-y-2 text-sm text-gray-700">
-                              <li className="flex items-start">
-                                <span className="mr-2">•</span>
-                                <Link href="/services/driving-growth" className="hover:text-primary transition-colors">Driving Growth</Link>
-                              </li>
-                              <li className="flex items-start">
-                                <span className="mr-2">•</span>
-                                <Link href="/services/supply-chain-logistics" className="hover:text-primary transition-colors">Supply Chain & Logistics</Link>
-                              </li>
-                              <li className="flex items-start">
-                                <span className="mr-2">•</span>
-                                <Link href="/services/route-to-market" className="hover:text-primary transition-colors">Route-to-market</Link>
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* PERCEPTION Link (no dropdown) */}
-              <Link 
-                href="/perception" 
-                className="text-gray-700 hover:text-primary transition-colors font-open-sans text-lg flex items-center py-2"
-              >
-                PERCEPTION
-              </Link>
-
-              <Link href="/company" className="text-gray-700 hover:text-primary transition-colors font-open-sans text-lg">
-                Company
-              </Link>
-              <Link href="/#contact" className="text-gray-700 hover:text-primary transition-colors font-open-sans text-lg">
-                Contact us
-              </Link>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button 
-              className="text-gray-700 hover:text-primary"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button>
-          </div>
-        </div>
-        
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 border-t border-gray-200 pt-4">
-            <div className="space-y-4">
-              {/* Mobile Services */}
-              <div>
-                <button 
-                  className="text-gray-700 hover:text-primary transition-colors font-open-sans text-lg w-full text-left flex items-center justify-between"
-                  onClick={() => setIsServicesOpen(!isServicesOpen)}
-                >
-                  Services
-                  <svg className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                {isServicesOpen && (
-                  <div className="mt-2 ml-4 space-y-4">
-                    <div>
-                      <div className="text-sm font-semibold text-blue-900">Research & Analytics</div>
-                      <div className="ml-4 space-y-1 text-sm text-gray-600 mt-2">
-                        <Link href="/perception#structured-heading" className="block hover:text-primary">Structured Data Analysis</Link>
-                        <Link href="/perception#unstructured-heading" className="block hover:text-primary">Unstructured Data Analysis</Link>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-blue-900">Business/Marketing</div>
-                      <div className="ml-4 space-y-1 text-sm text-gray-600 mt-2">
-                        <Link href="/services/business-development" className="block hover:text-primary">Business Development</Link>
-                        <Link href="/services/brand-strategy" className="block hover:text-primary">Brand Strategy</Link>
-                        <Link href="/services/driving-growth" className="block hover:text-primary">Driving Growth</Link>
-                        <Link href="/services/financial-planning" className="block hover:text-primary">Financial Planning</Link>
-                        <Link href="/services/route-to-market" className="block hover:text-primary">Route-to-market</Link>
-                        <Link href="/services/supply-chain-logistics" className="block hover:text-primary">Supply Chain & Logistics</Link>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-              
-              {/* Mobile PERCEPTION Link (no dropdown) */}
-              <Link href="/perception" className="block text-gray-700 hover:text-primary transition-colors font-open-sans text-lg">
-                PERCEPTION
-              </Link>
-              <Link href="/company" className="block text-gray-700 hover:text-primary transition-colors font-open-sans text-lg">
-                Company
-              </Link>
-              <Link href="/#contact" className="block text-gray-700 hover:text-primary transition-colors font-open-sans text-lg">
-                Contact us
-              </Link>
+          {/* Desktop */}
+          <div className="hidden lg:flex items-center space-x-8">
+            <div {...menuProps('business')}>
+              {trigger('business', 'Business/Marketing')}
+              {openMenu === 'business' && (
+                <div className="absolute left-0 top-full z-50 pt-2">
+                  <ul className="w-64 overflow-hidden rounded-lg bg-[#002B5C] py-2 text-white shadow-xl">
+                    {businessLinks.map(({ href, label }) => (
+                      <li key={href}>
+                        <Link href={href} onClick={() => setOpenMenu(null)} className="block px-5 py-3 hover:bg-[#0070c0] focus:bg-[#0070c0]">
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
+
+            <div {...menuProps('research')}>
+              {trigger('research', 'Research & Analytics')}
+              {openMenu === 'research' && (
+                <div className="absolute right-0 top-full z-50 pt-2">
+                  <div className="flex overflow-hidden rounded-lg bg-white shadow-xl">
+                    <div className="w-56 shrink-0 bg-[#002B5C] py-2 text-white">
+                      {researchGroups.map((group, i) => (
+                        <button
+                          key={group.label}
+                          type="button"
+                          aria-expanded={activeGroup === i}
+                          onMouseEnter={() => setActiveGroup(i)}
+                          onClick={() => setActiveGroup(i)}
+                          className={`flex w-full items-center justify-between px-5 py-4 text-left ${activeGroup === i ? 'bg-[#0070c0]' : ''}`}
+                        >
+                          {group.label}
+                          <FaChevronRight size={12} aria-hidden />
+                        </button>
+                      ))}
+                    </div>
+                    <ul className="w-80 py-2">
+                      {researchGroups[activeGroup].products.map(({ href, logos }) => (
+                        <li key={href}>
+                          <Link href={href} onClick={() => setOpenMenu(null)} className="block px-5 py-2 hover:bg-gray-100 focus:bg-gray-100">
+                            <ProductLogos logos={logos} />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <Link href="/company" className={topLink}>Company</Link>
+            <Link href="/#contact" className={`${topLink} whitespace-nowrap`}>Contact Us</Link>
+          </div>
+
+          <button
+            type="button"
+            className="lg:hidden text-gray-700 hover:text-primary"
+            aria-label="Menu"
+            aria-expanded={isMobileMenuOpen}
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Mobile */}
+        {isMobileMenuOpen && (
+          <div className="lg:hidden mt-4 border-t border-gray-200 pt-4 space-y-4">
+            <details>
+              <summary className={`${topLink} cursor-pointer`}>Business/Marketing</summary>
+              <div className="ml-4 mt-2 space-y-3 text-gray-600">
+                {businessLinks.map(({ href, label }) => (
+                  <Link key={href} href={href} onClick={closeMobile} className="block hover:text-primary">{label}</Link>
+                ))}
+              </div>
+            </details>
+            <details>
+              <summary className={`${topLink} cursor-pointer`}>Research &amp; Analytics</summary>
+              <div className="ml-4 mt-2 space-y-3">
+                {researchGroups.map(group => (
+                  <div key={group.label}>
+                    <div className="text-sm font-semibold text-blue-900">{group.label}</div>
+                    {group.products.map(({ href, logos }) => (
+                      <Link key={href} href={href} onClick={closeMobile} className="ml-2 mt-1 block">
+                        <ProductLogos logos={logos} />
+                      </Link>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </details>
+            <Link href="/company" onClick={closeMobile} className={`${topLink} block`}>Company</Link>
+            <Link href="/#contact" onClick={closeMobile} className={`${topLink} block`}>Contact Us</Link>
           </div>
         )}
       </div>

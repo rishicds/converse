@@ -1,32 +1,32 @@
 import React from 'react';
+import Link from 'next/link';
 import PerceptionPageWrapper from '@/components/Perception/PerceptionPageWrapper';
 import PerceptionOverview from '@/components/Perception/PerceptionOverview';
-import StructuredUnstructuredSection from '@/components/Perception/StructuredUnstructuredSection';
-import AIPoweredAnalytics from '@/components/Perception/AIPoweredAnalytics';
-import WhyChoosePerceptionAI from '@/components/Perception/WhyChoosePerceptionAI';
-import UnstructuredPerceptionSection from '@/components/Perception/UnstructuredPerceptionSection';
+import AIResearchSection from '@/components/Perception/AIResearchSection';
+import PerceptionUnique from '@/components/Perception/PerceptionUnique';
 import WhyClientsChooseUs from '@/components/Perception/WhyClientsChooseUs';
 import HowBigDataAnalysisWorks from '@/components/Perception/HowBigDataAnalysisWorks';
-// export const metadata = {
-//   title: 'Perception | AI Powered Advanced Analytics',
-//   description: 'AI powered advanced analytics and research augmentation.'
-// };
 
 const PerceptionPage = () => {
   return (
     <PerceptionPageWrapper>
       <PerceptionOverview />
       <div className="mt-8 md:mt-12 lg:mt-16 space-y-8 md:space-y-12 lg:space-y-16 overflow-hidden">
-        <StructuredUnstructuredSection />
-        <AIPoweredAnalytics />
-        <WhyChoosePerceptionAI />
-        <UnstructuredPerceptionSection />
+        <AIResearchSection />
+        <PerceptionUnique />
         <WhyClientsChooseUs />
         <HowBigDataAnalysisWorks />
+        <div className="flex justify-center pb-4">
+          <Link
+            href="/perception/unstructured"
+            className="rounded-lg bg-[var(--button-primary)] px-8 py-3 font-medium text-white transition-colors hover:bg-[var(--button-primary-hover)]"
+          >
+            Know more
+          </Link>
+        </div>
       </div>
     </PerceptionPageWrapper>
   );
 };
 
 export default PerceptionPage;
-

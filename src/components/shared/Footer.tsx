@@ -26,8 +26,10 @@ const Footer = () => {
           <h3 className="font-bold mb-2">Useful Links</h3>
           <ul className="space-y-1 text-sm">
             <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/" className="hover:underline">Home</Link></li>
-            <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/perception" className="hover:underline">Perception AI</Link></li>
+            <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/#consulting" className="hover:underline">Business/Marketing</Link></li>
+            <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/#research" className="hover:underline">Research &amp; Analytics</Link></li>
             <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/company" className="hover:underline">Company</Link></li>
+            <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/case-studies" className="hover:underline">Case Studies</Link></li>
             <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/#contact" className="hover:underline">Contact Us</Link></li>
           </ul>
         </div>
@@ -42,11 +44,11 @@ const Footer = () => {
             <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/services/financial-planning" className="hover:underline">Financial Planning</Link></li>
             <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/services/route-to-market" className="hover:underline">Route to Market</Link></li>
             <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/services/supply-chain-logistics" className="hover:underline">Supply Chain & Logistics</Link></li>
-            <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/perception#structured-heading" className="hover:underline">Structured Data Analysis</Link></li>
-            <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/perception#unstructured-heading" className="hover:underline">Unstructured Data Analysis</Link></li>
+            <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/perception" className="hover:underline">Customer/Consumer Research</Link></li>
+            <li className="flex items-center gap-2"><FaChevronRight size={14} /><Link href="/syntellio" className="hover:underline">Shopper/Retail Research</Link></li>
           </ul>
         </div>
-        {/* Case Studies (commented out) */}
+        {/* Legal */}
         <div className="flex-1 min-w-[220px]">
           <h3 className="font-bold mb-2">Privacy Policy & Terms of Use</h3>
           <ul className="space-y-1 text-sm">
@@ -59,46 +61,6 @@ const Footer = () => {
               <a href="/pptos.docx" target="_blank" rel="noopener noreferrer" className="hover:underline">Terms of Use</a>
             </li>
           </ul>
-
-          {/*
-            Original Case Studies block (kept for reference)
-            {(() => {
-              const caseStudies = [
-                {
-                  url: "https://cgassets.s3-us-west-2.amazonaws.com/assets/PERCEPTION+Snacking+GCC.pdf",
-                  title: "Category Study in Snacks",
-                },
-                {
-                  url: "https://cgassets.s3-us-west-2.amazonaws.com/assets/PERCEPTION_Fan_Engagement_Football_SA.pdf",
-                  title: "Fan Engagement in Football",
-                },
-                {
-                  url: "https://cgassets.s3-us-west-2.amazonaws.com/assets/PERCEPTION_Automobiles_India.pdf",
-                  title: "Automobile in India",
-                },
-                {
-                  url: "https://cgassets.s3-us-west-2.amazonaws.com/assets/PERCEPTION_Banking_Saudi_Arabia.pdf",
-                  title: "Banking in Saudi Arabia",
-                },
-                {
-                  url: "https://cgassets.s3-us-west-2.amazonaws.com/assets/Fintech_smart_by_CGC.pdf",
-                  title: "AI in Financial Services",
-                },
-              ];
-              return (
-                <ul className="space-y-1 text-sm">
-                  {caseStudies.map((item) => (
-                    <li key={item.url} className="flex items-center gap-2">
-                      <FaChevronRight size={14} />
-                      <a href={item.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
-                        {item.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              );
-            })()}
-          */}
         </div>
       </div>
       <div
