@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { openContactForm } from '@/components/ui/BookDemoButton';
 
 const PerceptionOverview: React.FC = () => {
   return (
@@ -41,7 +41,6 @@ const VideoEmbed: React.FC<VideoEmbedProps> = ({ videoUrl }) => {
   const [playing, setPlaying] = useState(false);
   const [showOverlay, setShowOverlay] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const router = useRouter();
 
   useEffect(() => {
     if (!playing || !videoRef.current) return;
@@ -89,29 +88,6 @@ const VideoEmbed: React.FC<VideoEmbedProps> = ({ videoUrl }) => {
       if (timeCheckInterval) clearInterval(timeCheckInterval);
     };
   }, [playing]);
-
-  const openContactForm = () => {
-    if (typeof window === 'undefined') return;
-    window.dispatchEvent(
-      new CustomEvent('open-contact-form', {
-        detail: { interestedIn: 'perception-demo' },
-      })
-    );
-  };
-
-  const navigateToContact = (event: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => {
-    const target = document.querySelector('#contact');
-
-    if (target) {
-      event.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(openContactForm, 300);
-      return;
-    }
-
-    router.push('/#contact');
-    setTimeout(openContactForm, 300);
-  };
 
   return (
     <div className="relative w-full h-full aspect-video rounded-sm overflow-hidden bg-cover bg-center" style={{ backgroundImage: 'url(/image.png?v=2)' }}>
@@ -182,7 +158,7 @@ const VideoEmbed: React.FC<VideoEmbedProps> = ({ videoUrl }) => {
                 <div className="flex pt-30 items-center gap-3">
                   <button
                     type="button"
-                    onClick={navigateToContact}
+                    onClick={() => openContactForm('perception-demo')}
                     className={
                       "relative inline-flex items-center justify-center rounded-full px-8 py-3 text-base font-semibold text-[#063a52] " +
                       "bg-gradient-to-b from-[#dff7ff] to-[#bfeeff] shadow-[0_10px_25px_rgba(6,58,82,0.18)] ring-1 ring-white/40 transition-colors " +

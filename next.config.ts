@@ -42,6 +42,11 @@ const nextConfig: NextConfig = {
       }
     ],
   },
+  async redirects() {
+    return [
+      { source: '/perception/structured', destination: '/perception', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

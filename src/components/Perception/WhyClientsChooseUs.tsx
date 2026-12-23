@@ -42,7 +42,7 @@ const reasons: Reason[] = [
   },
   {
     title: 'Time Travel',
-    description: 'Unique ability to study data in the past (up to 18 months).',
+    description: 'Unique ability to study data in the past (up to 24 months).',
     icon: <FaHistory className="w-7 h-7" />
   },
   {

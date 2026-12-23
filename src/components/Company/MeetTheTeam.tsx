@@ -2,23 +2,11 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { a } from 'framer-motion/client';
-
-const team = [
-  'Kray Ray',
-  'Adriana Rohalova',
-  'Anoop Sardeshpande',
-  'Dina Dali',
-  'Vivaswan Bhattarchaya',
-  'Sajeev Bhaskaran',
-  'Harish Bhambhaney'
-];
 
 // Map of simple first-name -> image filename in public/company/team
 const photos: Record<string, string> = {
   kray: '/company/team/kray.png?v=2',
   adriana: '/company/team/adriana.png?v=2',
-  dina: '/company/team/dina.png?v=2',
   vivaswan: '/company/team/vivaswan.png?v=2',
   harish: '/company/team/harish.png?v=2',
   anoop: '/company/team/anoop.jpg?v=2', // no photo
@@ -27,12 +15,13 @@ const photos: Record<string, string> = {
 
 const MeetTheTeam: React.FC = () => {
   // define which people should have the cyan accent when no photo
-  const cyanAccent = new Set(['adriana', 'dina', 'sajeev']);
+  const cyanAccent = new Set(['adriana', 'sajeev']);
 
-  // explicit layout ordering: top row 3, bottom row 4
-  const topRow = ['Kray Ray', 'Adriana Rohalova', 'Anoop Sardeshpande'];
+  // explicit layout ordering: top row 4, bottom row 5
+  const topRow = ['Kray Ray', 'Adriana Rohalova', 'Anoop Sardeshpande', 'Rajesh Kurup'];
   const bottomRow = [
-    'Dina Dali',
+    'Sneha Adsul',
+    'Priyanka Bafna',
     'Vivaswan Bhattarchaya',
     'Sajeev Bhaskaran',
     'Harish Bhambhaney',
@@ -43,7 +32,7 @@ const MeetTheTeam: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center text-blue-900 mb-12">Our Team</h2>
 
-        {/* Top row: 3 members, centered */}
+        {/* Top row: 4 members, centered */}
         <div className="flex justify-center gap-6 sm:gap-12 mb-12 flex-wrap">
           {topRow.map((name) => {
             const first = name.split(' ')[0].toLowerCase();
@@ -78,7 +67,7 @@ const MeetTheTeam: React.FC = () => {
           })}
         </div>
 
-        {/* Bottom row: 4 members, centered */}
+        {/* Bottom row: 5 members, centered */}
         <div className="flex justify-center gap-6 sm:gap-12 flex-wrap">
           {bottomRow.map((name) => {
             const first = name.split(' ')[0].toLowerCase();
